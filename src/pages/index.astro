@@ -1,0 +1,134 @@
+---
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/800.css';
+import '../styles/global.css';
+import Background from '../components/Background.astro';
+import Logo from '../components/Logo.astro';
+import Wordmark from '../components/Wordmark.astro';
+
+const title = 'the informaticals — coming soon';
+const description = 'Tech stories, drawn in one line. Short animated explainers about the strangest stories in computing.';
+const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://theinformaticals.com';
+const ogImage = `${site}/og.png`;
+const year = new Date().getFullYear();
+
+const links = [
+  { label: 'TikTok', handle: '@informaticals', href: 'https://www.tiktok.com/@informaticals' },
+  { label: 'YouTube', handle: '@TheInformaticals', href: 'https://www.youtube.com/@TheInformaticals' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={`${site}/`} />
+    <meta name="theme-color" content="#F7F5F0" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="the informaticals" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={`${site}/`} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="the informaticals logo on paper-white background" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+  </head>
+  <body>
+    <Background />
+
+    <main class="hero">
+      <Logo size="clamp(64px, 18vw, 104px)" />
+      <Wordmark />
+      <p class="soon">Coming soon</p>
+      <p class="tagline">Tech stories, drawn in one line.</p>
+
+      <nav class="links" aria-label="Follow the informaticals">
+        {links.map((l) => (
+          <a href={l.href} target="_blank" rel="noopener noreferrer">
+            <span class="platform">{l.label}</span>
+            <span class="handle">{l.handle}</span>
+          </a>
+        ))}
+      </nav>
+    </main>
+
+    <footer class="footer">© {year} the informaticals</footer>
+  </body>
+</html>
+
+<style>
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(14px, 2.6vw, 22px);
+    padding: 48px 20px 88px;
+    text-align: center;
+  }
+
+  .soon {
+    margin: 6px 0 0;
+    font-weight: 800;
+    font-size: clamp(1.25rem, 4.4vw, 2rem);
+    letter-spacing: -0.01em;
+    color: var(--muted);
+  }
+
+  .tagline {
+    margin: 0;
+    font-size: clamp(1rem, 3.4vw, 1.2rem);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+    min-height: 44px;
+    padding: 11px 20px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: var(--paper);
+    text-decoration: none;
+    font-size: 1rem;
+    transition: border-color .2s ease, color .2s ease;
+  }
+  .links a:hover { border-color: var(--orange); }
+  .links a:hover .platform { color: var(--orange); }
+  .platform { font-weight: 800; }
+  .handle { color: var(--muted); }
+
+  .footer {
+    position: absolute;
+    left: 0; right: 0; bottom: 18px;
+    z-index: 1;
+    text-align: center;
+    font-size: .85rem;
+    color: var(--muted);
+  }
+</style>

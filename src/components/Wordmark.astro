@@ -1,0 +1,31 @@
+---
+// "the informaticals" — the first i of "informaticals" carries the orange dot.
+---
+<h1 class="wordmark">
+  <span class="sr-only">the informaticals</span>
+  <span aria-hidden="true">the <span class="i">ı<span class="i-dot"></span></span>nformaticals</span>
+</h1>
+
+<style>
+  .wordmark {
+    margin: 0;
+    font-weight: 800;
+    font-size: clamp(2.5rem, 10.5vw, 5.75rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .i { position: relative; }
+  .i-dot {
+    position: absolute;
+    left: 50%;
+    top: 0.35em;
+    width: 0.18em;
+    height: 0.18em;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: var(--orange);
+  }
+</style>

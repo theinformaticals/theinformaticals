@@ -1,0 +1,83 @@
+---
+// Subtle background: a faint dot lattice and one line that slowly draws itself
+// across the page and ends in the orange dot. Two layouts: wide and tall screens.
+---
+<div class="bg" aria-hidden="true">
+  <svg class="lattice" width="100%" height="100%">
+    <defs>
+      <pattern id="lattice" width="28" height="28" patternUnits="userSpaceOnUse">
+        <circle cx="14" cy="14" r="1.6" fill="#141414" opacity="0.07" />
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#lattice)" />
+  </svg>
+
+  <svg class="line wide" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+    <path
+      class="stroke"
+      pathLength="1"
+      d="M-20 790 C190 790 250 650 410 668 S640 830 830 805 S1080 700 1210 718 S1380 650 1400 500 S1360 290 1420 238"
+    />
+    <circle class="dot" cx="1440" cy="222" r="11" />
+  </svg>
+
+  <svg class="line tall" viewBox="0 0 900 1600" preserveAspectRatio="xMidYMid slice">
+    <path
+      class="stroke"
+      pathLength="1"
+      d="M-20 1420 C130 1420 190 1300 320 1318 S500 1480 610 1452 S700 1370 730 1340"
+    />
+    <circle class="dot" cx="752" cy="1322" r="11" />
+  </svg>
+</div>
+
+<style>
+  .bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  .bg svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  .tall { display: none; }
+  .tall .stroke { stroke-width: 5; }
+  @media (max-aspect-ratio: 1/1) {
+    .wide { display: none; }
+    .tall { display: block; }
+  }
+
+  .stroke {
+    fill: none;
+    stroke: #141414;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0.32;
+    animation: draw 18s cubic-bezier(.45, 0, .25, 1) infinite;
+  }
+
+  .dot {
+    fill: #FF6A2B;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0);
+    animation: pop 18s ease-out infinite;
+  }
+
+  @keyframes draw {
+    0%       { stroke-dashoffset: 1; opacity: 0.32; }
+    42%      { stroke-dashoffset: 0; opacity: 0.32; }
+    82%      { stroke-dashoffset: 0; opacity: 0.32; }
+    94%,100% { stroke-dashoffset: 0; opacity: 0; }
+  }
+
+  @keyframes pop {
+    0%, 41%  { transform: scale(0); opacity: 1; }
+    45%      { transform: scale(1.18, .82); opacity: 1; }
+    48%      { transform: scale(1); opacity: 1; }
+    82%      { transform: scale(1); opacity: 1; }
+    94%,100% { transform: scale(1); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stroke { animation: none; stroke-dashoffset: 0; }
+    .dot { animation: none; transform: scale(1); }
+  }
+</style>

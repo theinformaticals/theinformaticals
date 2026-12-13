@@ -1,0 +1,47 @@
+---
+// Pixel logo: 3x3 dots, the orange dot hops between the slots.
+interface Props { size?: string; animated?: boolean }
+const { size = '96px', animated = true } = Astro.props;
+const pts = [34, 60, 86];
+---
+<svg
+  class:list={['logo', { animated }]}
+  style={`width:${size};height:${size}`}
+  viewBox="0 0 120 120"
+  role="img"
+  aria-label="the informaticals logo"
+>
+  {pts.map((y) => pts.map((x) => <circle cx={x} cy={y} r="6" fill="#141414" />))}
+  <circle class="hop" cx="86" cy="34" r="10" fill="#FF6A2B" />
+</svg>
+
+<style>
+  .logo { display: block; overflow: visible; }
+
+  .animated .hop {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: hop 15s cubic-bezier(.5, 0, .2, 1) infinite;
+  }
+
+  /* Each hop: quick move, tiny squash on landing, then rest. */
+  @keyframes hop {
+    0%, 12%   { transform: translate(0, 0) scale(1); }
+    15%       { transform: translate(-26px, 26px) scale(1.15, .87); }
+    17%, 28%  { transform: translate(-26px, 26px) scale(1); }
+    31%       { transform: translate(-52px, 52px) scale(1.15, .87); }
+    33%, 44%  { transform: translate(-52px, 52px) scale(1); }
+    47%       { transform: translate(-52px, 0) scale(1.15, .87); }
+    49%, 60%  { transform: translate(-52px, 0) scale(1); }
+    63%       { transform: translate(0, 52px) scale(1.15, .87); }
+    65%, 76%  { transform: translate(0, 52px) scale(1); }
+    79%       { transform: translate(-26px, 0) scale(1.15, .87); }
+    81%, 92%  { transform: translate(-26px, 0) scale(1); }
+    95%       { transform: translate(0, 0) scale(1.15, .87); }
+    97%, 100% { transform: translate(0, 0) scale(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animated .hop { animation: none; }
+  }
+</style>
